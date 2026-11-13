@@ -15,7 +15,7 @@ This example shows the structure and most element types. Notethe ribbon definiti
 	<!-- app ribbon at the top of iRC -->
 	<ribbon label="Sample App"> <!-- Enter the app name here -->
 		<group label="Buttons">
-			<button name="buttonFoo" label="Foo" />
+			<button name="buttonFoo" label="Foo" imageInactive="images/inactive.png" imageActive="images/active.png" />
 			<button name="buttonBar" label="Bar" />
 			<toggle name="checkboxBaz" label="Baz" />
 		</group>
@@ -55,6 +55,8 @@ The dropdown element may contain the following elements:
 * toggle
 
 Note that each element is defined by a line like ```<button name="buttonID" label="Click this" />```. The name is sent to your app when an UI event occurs. The label is shown to the user.
+
+iRC supports custom icons for ribbon buttons from V15.2.0. You can assign an inactive (not clicked state) and active (clicked, selected) icon. Icons should be PNG files with a size of ca. 48x48px and transparent background. Add the icons to the app's folder (in the app package), you may use a custon sub-directory. Then enter their names in attributes ```imageInactive``` and ```imageActive``` as shown in the example above. You should always set both attributes even if you only got one image, otherwise the default symbol (circle) is used.
 
 # Main definition
 The main definition consists of layout elements and normal elements. Layout elements can contain other elements, including other layout elements.

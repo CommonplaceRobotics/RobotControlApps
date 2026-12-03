@@ -43,6 +43,8 @@ class JointTest(unittest.TestCase):
         self.assertEqual(0, cmd.data.smoothing_percent)
         self.assertEqual("false", cmd.data.abort_condition)
 
+        self.assertEqual("#base", cmd.GetReferenceFrame())
+
     def test_GetCmdParameters_Constant(self):
         cmd = JointToCart()
         cmd.SetX(1)

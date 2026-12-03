@@ -363,10 +363,11 @@ class PlatformPose(_message.Message):
     def __init__(self, position: _Optional[_Union[Vector3, _Mapping]] = ..., heading: _Optional[float] = ...) -> None: ...
 
 class RobotState(_message.Message):
-    __slots__ = ("tcp", "platform_pose", "joints", "DIns", "DOuts", "GSigs", "hardware_state_string", "hardware_state", "hardware_state_code", "is_enabled", "is_error", "kinematic_state", "velocity_override", "cartesian_velocity", "temperature_cpu", "supply_voltage", "current_all", "referencing_state")
+    __slots__ = ("tcp", "platform_pose", "joints", "gripper_state", "DIns", "DOuts", "GSigs", "hardware_state_string", "hardware_state", "hardware_state_code", "is_enabled", "is_error", "kinematic_state", "velocity_override", "cartesian_velocity", "temperature_cpu", "supply_voltage", "current_all", "referencing_state")
     TCP_FIELD_NUMBER: _ClassVar[int]
     PLATFORM_POSE_FIELD_NUMBER: _ClassVar[int]
     JOINTS_FIELD_NUMBER: _ClassVar[int]
+    GRIPPER_STATE_FIELD_NUMBER: _ClassVar[int]
     DINS_FIELD_NUMBER: _ClassVar[int]
     DOUTS_FIELD_NUMBER: _ClassVar[int]
     GSIGS_FIELD_NUMBER: _ClassVar[int]
@@ -385,6 +386,7 @@ class RobotState(_message.Message):
     tcp: Matrix44
     platform_pose: PlatformPose
     joints: _containers.RepeatedCompositeFieldContainer[Joint]
+    gripper_state: _containers.RepeatedScalarFieldContainer[float]
     DIns: _containers.RepeatedCompositeFieldContainer[DIn]
     DOuts: _containers.RepeatedCompositeFieldContainer[DOut]
     GSigs: _containers.RepeatedCompositeFieldContainer[GSig]
@@ -400,7 +402,7 @@ class RobotState(_message.Message):
     supply_voltage: float
     current_all: float
     referencing_state: ReferencingState
-    def __init__(self, tcp: _Optional[_Union[Matrix44, _Mapping]] = ..., platform_pose: _Optional[_Union[PlatformPose, _Mapping]] = ..., joints: _Optional[_Iterable[_Union[Joint, _Mapping]]] = ..., DIns: _Optional[_Iterable[_Union[DIn, _Mapping]]] = ..., DOuts: _Optional[_Iterable[_Union[DOut, _Mapping]]] = ..., GSigs: _Optional[_Iterable[_Union[GSig, _Mapping]]] = ..., hardware_state_string: _Optional[str] = ..., hardware_state: _Optional[_Union[HardwareState, str]] = ..., hardware_state_code: _Optional[int] = ..., is_enabled: bool = ..., is_error: bool = ..., kinematic_state: _Optional[_Union[KinematicState, str]] = ..., velocity_override: _Optional[float] = ..., cartesian_velocity: _Optional[float] = ..., temperature_cpu: _Optional[float] = ..., supply_voltage: _Optional[float] = ..., current_all: _Optional[float] = ..., referencing_state: _Optional[_Union[ReferencingState, str]] = ...) -> None: ...
+    def __init__(self, tcp: _Optional[_Union[Matrix44, _Mapping]] = ..., platform_pose: _Optional[_Union[PlatformPose, _Mapping]] = ..., joints: _Optional[_Iterable[_Union[Joint, _Mapping]]] = ..., gripper_state: _Optional[_Iterable[float]] = ..., DIns: _Optional[_Iterable[_Union[DIn, _Mapping]]] = ..., DOuts: _Optional[_Iterable[_Union[DOut, _Mapping]]] = ..., GSigs: _Optional[_Iterable[_Union[GSig, _Mapping]]] = ..., hardware_state_string: _Optional[str] = ..., hardware_state: _Optional[_Union[HardwareState, str]] = ..., hardware_state_code: _Optional[int] = ..., is_enabled: bool = ..., is_error: bool = ..., kinematic_state: _Optional[_Union[KinematicState, str]] = ..., velocity_override: _Optional[float] = ..., cartesian_velocity: _Optional[float] = ..., temperature_cpu: _Optional[float] = ..., supply_voltage: _Optional[float] = ..., current_all: _Optional[float] = ..., referencing_state: _Optional[_Union[ReferencingState, str]] = ...) -> None: ...
 
 class MotionState(_message.Message):
     __slots__ = ("current_source", "motion_ipo", "logic_ipo", "move_to_ipo", "position_interface", "request_successful")
@@ -921,6 +923,34 @@ class ShowDialogRequest(_message.Message):
     def __init__(self, app_name: _Optional[str] = ..., message_dialog: _Optional[_Union[ShowDialogRequest.MessageDialog, _Mapping]] = ...) -> None: ...
 
 class ShowDialogResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class WebUIRequest(_message.Message):
+    __slots__ = ("app_name", "show_navigation", "is_available", "unavailable_message", "current_page")
+    APP_NAME_FIELD_NUMBER: _ClassVar[int]
+    SHOW_NAVIGATION_FIELD_NUMBER: _ClassVar[int]
+    IS_AVAILABLE_FIELD_NUMBER: _ClassVar[int]
+    UNAVAILABLE_MESSAGE_FIELD_NUMBER: _ClassVar[int]
+    CURRENT_PAGE_FIELD_NUMBER: _ClassVar[int]
+    app_name: str
+    show_navigation: bool
+    is_available: bool
+    unavailable_message: str
+    current_page: str
+    def __init__(self, app_name: _Optional[str] = ..., show_navigation: bool = ..., is_available: bool = ..., unavailable_message: _Optional[str] = ..., current_page: _Optional[str] = ...) -> None: ...
+
+class WebUIResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class WebUIReloadPageRequest(_message.Message):
+    __slots__ = ("app_name",)
+    APP_NAME_FIELD_NUMBER: _ClassVar[int]
+    app_name: str
+    def __init__(self, app_name: _Optional[str] = ...) -> None: ...
+
+class WebUIReloadPageResponse(_message.Message):
     __slots__ = ()
     def __init__(self) -> None: ...
 

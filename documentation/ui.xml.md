@@ -20,6 +20,7 @@ This example shows the structure and most element types. Notethe ribbon definiti
 			<toggle name="checkboxBaz" label="Baz" />
 		</group>
 	</ribbon>
+
 	<!-- main app ui section in iRC -->
 	<main>
 		<group name="group1" label="Some UI elements">
@@ -39,6 +40,9 @@ This example shows the structure and most element types. Notethe ribbon definiti
 			<checkbox name="checkboxSample" label="Check this" />
 		</group>
 	</main>
+
+	<!-- optional: web ui -->
+	<web url="https://cpr-robots.com" isAvailable="false" showNavigation="true" notLoadedMessage=""/>
 </ui>
 ```
 
@@ -58,7 +62,7 @@ Note that each element is defined by a line like ```<button name="buttonID" labe
 
 iRC supports custom icons for ribbon buttons from V15.2.0. You can assign an inactive (not clicked state) and active (clicked, selected) icon. Icons should be PNG files with a size of ca. 48x48px and transparent background. Add the icons to the app's folder (in the app package), you may use a custon sub-directory. Then enter their names in attributes ```imageInactive``` and ```imageActive``` as shown in the example above. You should always set both attributes even if you only got one image, otherwise the default symbol (circle) is used.
 
-# Main definition
+# Main UI definition
 The main definition consists of layout elements and normal elements. Layout elements can contain other elements, including other layout elements.
 
 ## Element types
@@ -128,3 +132,32 @@ While the UI structure can not be changed class ```AppClient``` contains several
 Note the ```Queue...``` method calls. These queue multiple UI updates to be sent in a single message via ```SendQueuedUIUpdates()```. This improves UI performance when updating multiple UI elements at once.
 
 If you are using images note that all images combined must not be larger than 290kB. Due to a limitation in the CRI interface larger images are not received by the igus Robot Control PC software (iRC). On reconnect of the iRC the entire ```ui.xml``` including images is sent to iRC, everything combined must be less than 400kB (images are base64 encoded, therefore 290kB). If you exceed this limit images may not be updated and the UI may not load on reconnect.
+
+
+# Web UI definition
+iRC V15.2 and later can display a web page for your app. This may be useful in case your app provides a web page for configuration or control.
+
+To integrate a web UI you must define the Ribbon. The main UI is optional, if defined iRC will show tabs for both main and web UI. Add a line like the following to ui.xml (within the ui element):
+
+```xml
+<web url="https://$ROBOT_ADDRESS" isAvailable="false" showNavigation="true" notLoadedMessage=""/>
+```
+
+Set the parameters:
+* url: The URL that is loaded. You may enter ```$ROBOT_ADDRESS```, it will be replaced by the IP address that the iRC GUI is connected to.
+* isAvailable: If set ```true``` the web page is loaded immediately, which may fail if your app provides the web page. In which case it should be ```false```, this hides the web view and shows the ```notLoadedMessage```.
+* showNavigation: Set ```true``` to show navigation buttons (home, previous, next, "open in web browser"), ```false``` to hide them. Set ```true``` unless you got a single page web app.
+* notLoadedMessage: This message is displayed while isAvailable is ```false```. Keep it empty to use the standard message, which is localized.
+
+Once your app is running you can update the web UI with the following functions of class ```AppClient```:
+* ```WebUISetAvailable()```: Show or hide the web view and show the ```notLoadedMessage``` instead
+* ```WebUISetUnavailableMessage()```: Sets the ```notLoadedMessage```
+* ```WebUISetCurrentPage()```: Sets the currently displayed web page.
+* ```WebUIReload()```: Reloads the currently displayed web page.
+* ```WebUISetShowNavigation()```: Shows or hides the navigation bar.
+
+## Notes on integrating a web server in an app
+If you decide to integrate a web server into an iRC app you should consider a couple things:
+
+* Security: Set up the web browser as securely as possible since bad actors may abuse it. The robot control should not be connected to untrusted networks, especially the internet. Provide documentation to users on how to used your app securely.
+* Since multiple apps may be installed you should not expect that the standard HTTP and HTTPS ports are available. Consider adding number box to the app main UI for entering a port number. Save the port number in a configuration file.

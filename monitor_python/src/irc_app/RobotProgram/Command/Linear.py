@@ -13,6 +13,7 @@ class Linear(ICommand):
         self.SetAcceleration(40)
         self.SetSmooting(0)
         self.SetAbortCondition("false")
+        self.SetReferenceFrame("#base")
 
     def GetCmdParameters(self) -> robotcontrolapp_pb2.AddCommandRequest.CmdParameters:
         ret = robotcontrolapp_pb2.AddCommandRequest.CmdParameters()

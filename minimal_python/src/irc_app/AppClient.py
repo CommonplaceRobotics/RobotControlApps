@@ -2165,6 +2165,62 @@ class AppClient:
         )
 
     # =========================================================================
+    # App web UI, displayed in the Robot Control GUI
+    # =========================================================================
+
+    def WebUIReload(self):
+        """
+        Reloads the web page on all connected RobotControl clients
+        """
+        request = robotcontrolapp_pb2.WebUIReloadPageRequest()
+        request.app_name = self.GetAppName()
+        self.__grpcStub.WebUIReload(request)
+
+    def WebUISetCurrentPage(self, url: str):
+        """
+        Sets the currently shown web page
+        Parameters:
+            url: URL to the web page. "$ROBOT_ADDRESS" is replaced by the IP address that the iRC GUI is connected to.
+        """
+        request = robotcontrolapp_pb2.WebUIRequest()
+        request.app_name = self.GetAppName()
+        request.current_page = url
+        self.__grpcStub.WebUIChange(request)
+
+    def WebUISetAvailable(self, isAvailable: bool):
+        """
+        Sets the web view available or unavailable. Should be called once the web server is ready to serve pages.
+        Parameters:
+            isAvailable: Set true to show the web browser, false to show the unavailable message.
+        """
+        request = robotcontrolapp_pb2.WebUIRequest()
+        request.app_name = self.GetAppName()
+        request.is_available = isAvailable
+        self.__grpcStub.WebUIChange(request)
+
+    def WebUISetUnavailableMessage(self, message: str):
+        """
+        Replaces the unavailable message
+        Parameters:
+            message: message to be shown to the user when the web view is set unavailable
+        """
+        request = robotcontrolapp_pb2.WebUIRequest()
+        request.app_name = self.GetAppName()
+        request.unavailable_message = message
+        self.__grpcStub.WebUIChange(request)
+
+    def WebUISetShowNavigation(self, showNavigation: bool):
+        """
+        Shows or hides the navigation bar above the integrated web browser (buttons for history, home and show-in-web-browser)
+        Parameters:
+            showNavigation: true to show the navigation bar, false to hide it
+        """
+        request = robotcontrolapp_pb2.WebUIRequest()
+        request.app_name = self.GetAppName()
+        request.show_navigation = showNavigation
+        self.__grpcStub.WebUIChange(request)
+
+    # =========================================================================
     # Internal helpers
     # =========================================================================
 

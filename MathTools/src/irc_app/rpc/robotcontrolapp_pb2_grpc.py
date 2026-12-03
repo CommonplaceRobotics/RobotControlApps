@@ -182,6 +182,16 @@ class RobotControlAppStub(object):
                 request_serializer=robotcontrolapp__pb2.ShowDialogRequest.SerializeToString,
                 response_deserializer=robotcontrolapp__pb2.ShowDialogResponse.FromString,
                 _registered_method=True)
+        self.WebUIChange = channel.unary_unary(
+                '/robotcontrolapp.RobotControlApp/WebUIChange',
+                request_serializer=robotcontrolapp__pb2.WebUIRequest.SerializeToString,
+                response_deserializer=robotcontrolapp__pb2.WebUIResponse.FromString,
+                _registered_method=True)
+        self.WebUIReload = channel.unary_unary(
+                '/robotcontrolapp.RobotControlApp/WebUIReload',
+                request_serializer=robotcontrolapp__pb2.WebUIReloadPageRequest.SerializeToString,
+                response_deserializer=robotcontrolapp__pb2.WebUIReloadPageResponse.FromString,
+                _registered_method=True)
         self.GetStatistics = channel.unary_unary(
                 '/robotcontrolapp.RobotControlApp/GetStatistics',
                 request_serializer=robotcontrolapp__pb2.StatisticsRequest.SerializeToString,
@@ -410,6 +420,19 @@ class RobotControlAppServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def WebUIChange(self, request, context):
+        """Web UI
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def WebUIReload(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def GetStatistics(self, request, context):
         """Statistics
         """
@@ -591,6 +614,16 @@ def add_RobotControlAppServicer_to_server(servicer, server):
                     servicer.ShowDialog,
                     request_deserializer=robotcontrolapp__pb2.ShowDialogRequest.FromString,
                     response_serializer=robotcontrolapp__pb2.ShowDialogResponse.SerializeToString,
+            ),
+            'WebUIChange': grpc.unary_unary_rpc_method_handler(
+                    servicer.WebUIChange,
+                    request_deserializer=robotcontrolapp__pb2.WebUIRequest.FromString,
+                    response_serializer=robotcontrolapp__pb2.WebUIResponse.SerializeToString,
+            ),
+            'WebUIReload': grpc.unary_unary_rpc_method_handler(
+                    servicer.WebUIReload,
+                    request_deserializer=robotcontrolapp__pb2.WebUIReloadPageRequest.FromString,
+                    response_serializer=robotcontrolapp__pb2.WebUIReloadPageResponse.SerializeToString,
             ),
             'GetStatistics': grpc.unary_unary_rpc_method_handler(
                     servicer.GetStatistics,
@@ -1382,6 +1415,60 @@ class RobotControlApp(object):
             '/robotcontrolapp.RobotControlApp/ShowDialog',
             robotcontrolapp__pb2.ShowDialogRequest.SerializeToString,
             robotcontrolapp__pb2.ShowDialogResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def WebUIChange(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/robotcontrolapp.RobotControlApp/WebUIChange',
+            robotcontrolapp__pb2.WebUIRequest.SerializeToString,
+            robotcontrolapp__pb2.WebUIResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def WebUIReload(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/robotcontrolapp.RobotControlApp/WebUIReload',
+            robotcontrolapp__pb2.WebUIReloadPageRequest.SerializeToString,
+            robotcontrolapp__pb2.WebUIReloadPageResponse.FromString,
             options,
             channel_credentials,
             insecure,

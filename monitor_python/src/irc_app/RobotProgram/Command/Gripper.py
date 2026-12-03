@@ -19,5 +19,9 @@ class Gripper(ICommand):
         return self.data.target_states[0]
 
     def SetTargetState(self, state: float):
-        """Sets the target state of the gripper"""
+        """
+        Sets the target state of the gripper
+        Parameters:
+            state: gripper target state in percent (0..100)
+        """
         self.data.target_states[0] = state

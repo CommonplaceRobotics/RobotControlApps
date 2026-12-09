@@ -1,5 +1,5 @@
 from irc_app.rpc import robotcontrolapp_pb2
-from src.irc_app.RobotProgram.Command.Command import ICommand
+from irc_app.RobotProgram.Command.Command import ICommand
 
 
 class JointToCart(ICommand):
@@ -11,7 +11,7 @@ class JointToCart(ICommand):
             self.data.target_pos_ext_joints.append(0)
         self.SetVelocity(40)
         self.SetAcceleration(40)
-        self.SetSmooting(0)
+        self.SetSmoothing(0)
         self.SetAbortCondition("false")
         self.SetReferenceFrame("#base")
 
@@ -220,7 +220,7 @@ class JointToCart(ICommand):
         """Gets the smoothing in percent (0..100)"""
         return self.data.smoothing_percent
 
-    def SetSmooting(self, smooth: float):
+    def SetSmoothing(self, smooth: float):
         """Sets the smoothing in percent (0..100)"""
         self.data.smoothing_percent = smooth
 

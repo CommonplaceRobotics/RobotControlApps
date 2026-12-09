@@ -1384,6 +1384,33 @@ class AppClient:
         b: float,
         c: float,
         initialJoints: list[float],
+    ) -> tuple[list[float], robotcontrolapp_pb2.KinematicState]:
+        """
+        Translates a cartesian position to joint positions
+        Parameters:
+            x: X coordinate of the TCP in mm
+            y: Y coordinate of the TCP in mm
+            z: Z coordinate of the TCP in mm
+            a: A orientation of the TCP in degrees
+            b: B orientation of the TCP in degrees
+            c: C orientation of the TCP in degrees
+            initialJoints: 6 robot joints and 3 external joints. These are used to derive the initial joint configuration,
+            e.g. whether the elbow points left or right. Set them to 0 if not relevant.
+        Returns:
+            tuple consisting of a list of joints (6 robot joints, 3 external joints) and the kinematic state. This is 0 if
+            the conversion was successful or a different value on error.
+        """
+        return self.TranslateCartToJointFrame(x, y, z, a, b, c, initialJoints, "#base")
+
+    def TranslateCartToJointFrame(
+        self,
+        x: float,
+        y: float,
+        z: float,
+        a: float,
+        b: float,
+        c: float,
+        initialJoints: list[float],
         referenceFrame: str,
     ) -> tuple[list[float], robotcontrolapp_pb2.KinematicState]:
         """
@@ -1421,6 +1448,27 @@ class AppClient:
         return (response.joints, response.kinematicState)
 
     def TranslateJointToCartXYZ(
+        self, joints: list[float]
+    ) -> tuple[
+        float, float, float, float, float, float, robotcontrolapp_pb2.KinematicState
+    ]:
+        """
+        Translates joint positions to a cartesian position in base frame
+        Parameters:
+            joints: joint positions to translate
+        Returns:
+            A tuple containing the following values in order:
+            result X coordinate of the TCP in mm,
+            result Y coordinate of the TCP in mm,
+            result Z coordinate of the TCP in mm,
+            result A orientation of the TCP in degrees,
+            result B orientation of the TCP in degrees,
+            result C orientation of the TCP in degrees,
+            the result state is written here. 0 on success, other value on error
+        """
+        return self.TranslateJointToCartXYZFrame(joints, "#base")
+
+    def TranslateJointToCartXYZFrame(
         self, joints: list[float], referenceFrame: str
     ) -> tuple[
         float, float, float, float, float, float, robotcontrolapp_pb2.KinematicState
@@ -1440,11 +1488,25 @@ class AppClient:
             result C orientation of the TCP in degrees,
             the result state is written here. 0 on success, other value on error
         """
-        (mat, state) = self.TranslateJointToCart(joints, referenceFrame)
+        (mat, state) = self.TranslateJointToCartFrame(joints, referenceFrame)
         (a, b, c) = mat.GetOrientation()
         return (mat.GetX(), mat.GetY(), mat.GetZ(), a, b, c, state)
 
     def TranslateJointToCart(
+        self, joints: list[float]
+    ) -> tuple[Matrix44, robotcontrolapp_pb2.KinematicState]:
+        """
+        Translates joint positions to a cartesian position. Note that out-of-range joint values may give you a
+        Parameters:
+            joints: joint positions to translate
+            referenceFrame: referenceFrame reference frame to convert to. Set None or empty string for default value.
+        Returns:
+            the matrix defining position and orientation of the TCP is written here,
+            the result state is written here. 0 on success, other value on error
+        """
+        return self.TranslateJointToCartFrame(joints, "#base")
+
+    def TranslateJointToCartFrame(
         self, joints: list[float], referenceFrame: str
     ) -> tuple[Matrix44, robotcontrolapp_pb2.KinematicState]:
         """
@@ -1785,7 +1847,7 @@ class AppClient:
         request.name = frameName
         result = self.__grpcStub.GetUserFrame(request)
         if result.HasField("frame"):
-            return result.frame
+            return UserFrameFromGrpc(result.frame)
         else:
             return UserFrame()
 
@@ -2172,6 +2234,9 @@ class AppClient:
         """
         Reloads the web page on all connected RobotControl clients
         """
+        if not self.IsConnected():
+            raise NotConnectedException()
+
         request = robotcontrolapp_pb2.WebUIReloadPageRequest()
         request.app_name = self.GetAppName()
         self.__grpcStub.WebUIReload(request)
@@ -2182,6 +2247,9 @@ class AppClient:
         Parameters:
             url: URL to the web page. "$ROBOT_ADDRESS" is replaced by the IP address that the iRC GUI is connected to.
         """
+        if not self.IsConnected():
+            raise NotConnectedException()
+
         request = robotcontrolapp_pb2.WebUIRequest()
         request.app_name = self.GetAppName()
         request.current_page = url
@@ -2193,6 +2261,9 @@ class AppClient:
         Parameters:
             isAvailable: Set true to show the web browser, false to show the unavailable message.
         """
+        if not self.IsConnected():
+            raise NotConnectedException()
+
         request = robotcontrolapp_pb2.WebUIRequest()
         request.app_name = self.GetAppName()
         request.is_available = isAvailable
@@ -2204,6 +2275,9 @@ class AppClient:
         Parameters:
             message: message to be shown to the user when the web view is set unavailable
         """
+        if not self.IsConnected():
+            raise NotConnectedException()
+
         request = robotcontrolapp_pb2.WebUIRequest()
         request.app_name = self.GetAppName()
         request.unavailable_message = message
@@ -2215,6 +2289,9 @@ class AppClient:
         Parameters:
             showNavigation: true to show the navigation bar, false to hide it
         """
+        if not self.IsConnected():
+            raise NotConnectedException()
+
         request = robotcontrolapp_pb2.WebUIRequest()
         request.app_name = self.GetAppName()
         request.show_navigation = showNavigation

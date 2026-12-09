@@ -1,5 +1,5 @@
 from irc_app.rpc import robotcontrolapp_pb2
-from src.irc_app.RobotProgram.Command.Command import ICommand
+from irc_app.RobotProgram.Command.Command import ICommand
 
 
 class Linear(ICommand):
@@ -11,7 +11,7 @@ class Linear(ICommand):
             self.data.target_pos_ext_joints.append(0)
         self.SetVelocity(100)
         self.SetAcceleration(40)
-        self.SetSmooting(0)
+        self.SetSmoothing(0)
         self.SetAbortCondition("false")
         self.SetReferenceFrame("#base")
 
@@ -220,7 +220,7 @@ class Linear(ICommand):
         """Gets the smoothing in percent (0..100)"""
         return self.data.smoothing_percent
 
-    def SetSmooting(self, smooth: float):
+    def SetSmoothing(self, smooth: float):
         """Sets the smoothing in percent (0..100)"""
         self.data.smoothing_percent = smooth
 
@@ -246,3 +246,19 @@ class Linear(ICommand):
     def SetReferenceFrame(self, frame: str):
         """Sets the reference frame"""
         self.data.reference_frame = frame
+
+
+class LinearRelativeBase(Linear):
+    """A linear motion command relative to the base or user coordinate system"""
+
+    def __init__(self):
+        Linear.__init__(self)
+        self.data.type = robotcontrolapp_pb2.CmdLinearParameters.RelativeBase
+
+
+class LinearRelativeTool(Linear):
+    """A linear motion command relative to the tool coordinate system"""
+
+    def __init__(self):
+        Linear.__init__(self)
+        self.data.type = robotcontrolapp_pb2.CmdLinearParameters.RelativeTool

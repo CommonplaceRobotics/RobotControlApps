@@ -1,5 +1,5 @@
 from irc_app.rpc import robotcontrolapp_pb2
-from src.irc_app.RobotProgram.Command.Command import ICommand
+from irc_app.RobotProgram.Command.Command import ICommand
 
 
 class SetGlobalSignal(ICommand):

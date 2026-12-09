@@ -11,25 +11,25 @@ class UserFrame:
     name: str = ""
     """Name of the user frame"""
 
-    pointAX: float = 0
+    pointAX: float = 0.0
     """User frame origin position X"""
-    pointAY: float = 0
+    pointAY: float = 0.0
     """User frame origin position Y"""
-    pointAZ: float = 0
+    pointAZ: float = 0.0
     """User frame origin position Z"""
 
-    pointBX: float = 0
+    pointBX: float = 0.0
     """User frame "left" direction X"""
-    pointBY: float = 0
+    pointBY: float = 0.0
     """User frame "left" direction Y"""
-    pointBZ: float = 0
+    pointBZ: float = 0.0
     """User frame "left" direction Z"""
 
-    pointCX: float = 0
+    pointCX: float = 0.0
     """User frame "up" direction X"""
-    pointCY: float = 0
+    pointCY: float = 0.0
     """User frame "up" direction Y"""
-    pointCZ: float = 0
+    pointCZ: float = 0.0
     """User frame "up" direction Z"""
 
     def ToGrpc(self) -> robotcontrolapp_pb2.UserFrame:

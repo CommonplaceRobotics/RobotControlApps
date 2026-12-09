@@ -1,5 +1,5 @@
 from irc_app.rpc import robotcontrolapp_pb2
-from src.irc_app.RobotProgram.Command.Command import ICommand
+from irc_app.RobotProgram.Command.Command import ICommand
 
 
 class SetDigitalOutput(ICommand):
@@ -27,6 +27,8 @@ class SetDigitalOutput(ICommand):
         Parameters:
             id: Digital output ID with index base 0 (i.e. index 0 refers to DOut1). Range 0..63
         """
+        if id < 0 or id >= 64:
+            raise ValueError("id out of range")
         self.data.output_number = id
 
     def GetState(self) -> bool:

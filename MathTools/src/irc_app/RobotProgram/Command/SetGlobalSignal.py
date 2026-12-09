@@ -27,6 +27,8 @@ class SetGlobalSignal(ICommand):
         Parameters:
             id: Global signal ID with index base 0 (i.e. index 0 refers to GSig1). Range 0..99
         """
+        if id < 0 or id >= 100:
+            raise ValueError("id out of range")
         self.data.output_number = id
 
     def GetState(self) -> bool:

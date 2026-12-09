@@ -11,7 +11,7 @@ class Joint(ICommand):
             self.data.target_pos.append(0)
         self.SetVelocity(40)
         self.SetAcceleration(40)
-        self.SetSmooting(0)
+        self.SetSmoothing(0)
         self.SetAbortCondition("false")
 
     def GetCmdParameters(self) -> robotcontrolapp_pb2.AddCommandRequest.CmdParameters:
@@ -219,7 +219,7 @@ class Joint(ICommand):
         """Gets the smoothing in percent (0..100)"""
         return self.data.smoothing_percent
 
-    def SetSmooting(self, smooth: float):
+    def SetSmoothing(self, smooth: float):
         """Sets the smoothing in percent (0..100)"""
         self.data.smoothing_percent = smooth
 
@@ -234,3 +234,11 @@ class Joint(ICommand):
             condition: abort condition, if true the motion is aborted
         """
         self.data.abort_condition = condition
+
+
+class JointRelative(Joint):
+    """A relative joint motion command"""
+
+    def __init__(self):
+        Joint.__init__(self)
+        self.data.is_relative = True
